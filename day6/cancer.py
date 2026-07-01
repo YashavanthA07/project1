@@ -7,6 +7,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from xgboost import XGBClassifier
 from lightgbm import LGBMClassifier
+from sklearn.metrics import accuracy_score
 
 data = load_breast_cancer(as_frame=True)
 df=data.frame
@@ -21,7 +22,7 @@ print(f"Testing Data Size:{X_test.shape}\n")
 
 rf = RandomForestClassifier()
 rf.fit(X_train,y_train)
-
 print("Model trained:Random Forest")
-
 rf_pred = rf.predict(X_test)
+
+print("accuracy score:",accuracy_score(y_test,rf_pred))
