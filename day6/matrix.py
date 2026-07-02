@@ -5,41 +5,44 @@ from sklearn.metrics import accuracy_score,precision_score,recall_score,f1_score
 from xgboost import XGBClassifier
 import optuna
 import os
-file_name = "customers.csv"
-if os.path.exists(file_name):
-  print(f"{file_name} exist")
-else:
-  print(f"{file_name} not exist")
-
-df = pd.read_csv("customers.csv")
-df.head()
-
-
-X = df.drop("target",axis=1)
-y = df["target"]
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-
-from sklearn.preprocessing import OneHotEncoder
-one = OneHotEncoder()
-
-# The error indicates that the 'city' column does not exist in the DataFrame 'df'.
-# The available columns in 'df' are:
-print("Available columns in df:", df.columns.tolist())
-
-important = pd.Series(
-    rf.feature_importances_,
-    index=X.columns
-)
-
-important = important.sort_values(
-    ascending=False
-).head(10).plot.barh()
-
-from sklearn.preprocessing import LabelEncoder
-encoder = LabelEncoder()
-for col in df.columns:
-  if df[col].dtype == "object":
-    df[col] = encoder.fit_transform(df[col])
+# The following block is commented out because 'customers.csv' does not have a 'target' or 'city' column.
+# The actual classifier code below uses the breast cancer dataset which contains the 'target' column.
+#
+# file_name = "customers.csv"
+# if os.path.exists(file_name):
+#   print(f"{file_name} exist")
+# else:
+#   print(f"{file_name} not exist")
+# 
+# df = pd.read_csv("customers.csv")
+# df.head()
+# 
+# 
+# X = df.drop("target",axis=1)
+# y = df["target"]
+# X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+# 
+# from sklearn.preprocessing import OneHotEncoder
+# one = OneHotEncoder()
+# 
+# # The error indicates that the 'city' column does not exist in the DataFrame 'df'.
+# # The available columns in 'df' are:
+# print("Available columns in df:", df.columns.tolist())
+# 
+# important = pd.Series(
+#     rf.feature_importances_,
+#     index=X.columns
+# )
+# 
+# important = important.sort_values(
+#     ascending=False
+# ).head(10).plot.barh()
+# 
+# from sklearn.preprocessing import LabelEncoder
+# encoder = LabelEncoder()
+# for col in df.columns:
+#   if df[col].dtype == "object":
+#     df[col] = encoder.fit_transform(df[col])
 
 
 import pandas as pd
